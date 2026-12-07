@@ -1,0 +1,9 @@
+metric,value
+math_rows,395.0
+math_columns_clean,42.0
+math_pass_rate,0.6709
+math_mean_g3,10.4152
+math_zero_g3_count,38.0
+por_rows,649.0
+por_pass_rate,0.8459
+por_mean_g3,11.906

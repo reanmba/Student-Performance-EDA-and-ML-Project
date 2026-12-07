@@ -1,0 +1,11 @@
+scenario,model,cv_rmse,cv_r2,test_mae,test_rmse,test_r2
+A: Early-Warning (No G1/G2),Dummy Baseline (Mean),4.564,-0.018,3.418,4.601,-0.0
+A: Early-Warning (No G1/G2),Linear Regression,4.311,0.081,3.511,4.24,0.151
+A: Early-Warning (No G1/G2),Ridge (Tuned),4.031,0.2,3.344,4.161,0.182
+A: Early-Warning (No G1/G2),Random Forest (Tuned),3.841,0.272,2.899,3.988,0.249
+A: Early-Warning (No G1/G2),Gradient Boosting,4.034,0.196,2.936,3.92,0.274
+B: Mid-Year (With G1/G2),Dummy Baseline (Mean),4.564,-0.018,3.418,4.601,-0.0
+B: Mid-Year (With G1/G2),Linear Regression,1.91,0.819,1.327,1.817,0.844
+B: Mid-Year (With G1/G2),Ridge (Tuned),1.865,0.828,1.279,1.79,0.849
+B: Mid-Year (With G1/G2),Random Forest (Tuned),1.613,0.867,0.792,1.232,0.928
+B: Mid-Year (With G1/G2),Gradient Boosting,1.664,0.86,0.913,1.367,0.912

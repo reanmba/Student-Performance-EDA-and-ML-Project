@@ -1,0 +1,8 @@
+hypothesis,group_a,mean_a,group_b,mean_b,diff_a_minus_b,p_welch_t,p_mann_whitney,significant_at_0.05
+Past failures (0 vs >=1),No failures (n=312),11.25,1+ failures (n=83),7.27,3.99,0.0,0.0,True
+Mother education >= secondary (3-4 vs 0-2),High Medu (3-4) (n=230),11.13,Low Medu (0-2) (n=165),9.41,1.72,0.0002,0.0004,True
+Wants higher ed (yes vs no),Yes (n=375),10.61,No (n=20),6.8,3.81,0.0024,0.0006,True
+Extra school support (yes vs no),Schoolsup: Yes (n=51),9.43,Schoolsup: No (n=344),10.56,-1.13,0.0197,0.0028,True
+Urban vs Rural address,Urban (n=307),10.67,Rural (n=88),9.51,1.16,0.0366,0.0178,True
+Home internet access (yes vs no),Internet: Yes (n=329),10.62,Internet: No (n=66),9.41,1.21,0.0496,0.0324,True
+Sex (M vs F),Male (n=187),10.91,Female (n=208),9.97,0.95,0.0396,0.0407,True

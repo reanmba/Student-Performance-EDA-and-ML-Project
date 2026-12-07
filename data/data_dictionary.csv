@@ -1,0 +1,34 @@
+column,type,meaning,group
+school,categorical,Student school ('GP' or 'MS'),Demographic / School
+sex,categorical,Student sex ('F' or 'M'),Demographic / School
+age,numeric,Student age in years (15 to 22),Demographic / School
+address,categorical,"Home address type ('U'=Urban, 'R'=Rural)",Demographic / School
+famsize,categorical,"Family size ('LE3'<=3, 'GT3'>3)",Family Background
+Pstatus,categorical,"Parent cohabitation status ('T'=Together, 'A'=Apart)",Family Background
+Medu,ordinal,Mother education (0=none .. 4=higher),Family Background
+Fedu,ordinal,Father education (0=none .. 4=higher),Family Background
+Mjob,categorical,"Mother job ('teacher','health','services','at_home','other')",Family Background
+Fjob,categorical,"Father job ('teacher','health','services','at_home','other')",Family Background
+reason,categorical,"Reason to choose school ('home','reputation','course','other')",Demographic / School
+guardian,categorical,"Student guardian ('mother','father','other')",Family Background
+traveltime,ordinal,Home-to-school travel time (1:<15m .. 4:>1h),Study & School
+studytime,ordinal,"Weekly study time (1:<2h, 2:2-5h, 3:5-10h, 4:>10h)",Study & School
+failures,numeric,"Past class failures (n if 1<=n<3, else 3)",Academic History
+schoolsup,binary,Extra educational support ('yes'/'no'),Study & School
+famsup,binary,Family educational support ('yes'/'no'),Family Background
+paid,binary,Extra paid classes within course subject ('yes'/'no'),Study & School
+activities,binary,Extra-curricular activities ('yes'/'no'),Lifestyle
+nursery,binary,Attended nursery school ('yes'/'no'),Background
+higher,binary,Wants to take higher education ('yes'/'no'),Motivation
+internet,binary,Internet access at home ('yes'/'no'),Resources
+romantic,binary,In a romantic relationship ('yes'/'no'),Lifestyle
+famrel,ordinal,Quality of family relationships (1=very bad .. 5=excellent),Family Background
+freetime,ordinal,Free time after school (1=very low .. 5=very high),Lifestyle
+goout,ordinal,Going out with friends (1=very low .. 5=very high),Lifestyle
+Dalc,ordinal,Workday alcohol consumption (1=very low .. 5=very high),Lifestyle
+Walc,ordinal,Weekend alcohol consumption (1=very low .. 5=very high),Lifestyle
+health,ordinal,Current health status (1=very bad .. 5=very good),Lifestyle
+absences,numeric,Number of school absences (0 to 93),Attendance
+G1,numeric,First-period grade (0 to 20),Earlier Grade
+G2,numeric,Second-period grade (0 to 20),Earlier Grade
+G3,numeric,Final grade (0 to 20) — Target outcome,Target
