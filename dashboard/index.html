@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Performance Dashboard — Project 01</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Top Header Banner -->
+  <header class="top-banner">
+    <div class="banner-left">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="34" height="34">
+          <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Student Performance Dashboard</h1>
+        <p class="subtitle">Insights for Better Learning &nbsp;|&nbsp; Data Driven Decisions</p>
+      </div>
+    </div>
+
+    <div class="banner-right">
+      <div class="session-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
+          <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+        </svg>
+        <div>
+          <span class="session-label">UCI Benchmark Dataset</span>
+          <strong id="headerDatasetSummary">Math (395) &bull; Portuguese (649)</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Shell -->
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav-menu" aria-label="Dashboard sections">
+        <button class="nav-btn active" data-tab="overview">
+          <span class="nav-icon">&#8962;</span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-btn" data-tab="students">
+          <span class="nav-icon">&#128101;</span>
+          <span>Students</span>
+        </button>
+        <button class="nav-btn" data-tab="performance">
+          <span class="nav-icon">&#128202;</span>
+          <span>Performance</span>
+        </button>
+        <button class="nav-btn" data-tab="attendance">
+          <span class="nav-icon">&#128197;</span>
+          <span>Attendance</span>
+        </button>
+        <button class="nav-btn" data-tab="ml">
+          <span class="nav-icon">&#9888;</span>
+          <span>At-Risk &amp; ML</span>
+        </button>
+        <button class="nav-btn" data-tab="reports">
+          <span class="nav-icon">&#128196;</span>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <!-- Global Interactive Filters -->
+      <div class="sidebar-filters">
+        <div class="filter-heading">Interactive Filters</div>
+
+        <label for="filterSubject">Subject</label>
+        <select id="filterSubject">
+          <option value="Mathematics" selected>Mathematics (n=395)</option>
+          <option value="Portuguese">Portuguese (n=649)</option>
+          <option value="All">All Subjects (n=1,044)</option>
+        </select>
+
+        <label for="filterSchool">School</label>
+        <select id="filterSchool">
+          <option value="All">All Schools</option>
+          <option value="GP">Gabriel Pereira (GP)</option>
+          <option value="MS">Mousinho da Silveira (MS)</option>
+        </select>
+
+        <label for="filterSex">Sex</label>
+        <select id="filterSex">
+          <option value="All">All</option>
+          <option value="F">Female (F)</option>
+          <option value="M">Male (M)</option>
+        </select>
+
+        <label for="filterAddress">Home Address</label>
+        <select id="filterAddress">
+          <option value="All">All</option>
+          <option value="U">Urban (U)</option>
+          <option value="R">Rural (R)</option>
+        </select>
+
+        <button id="resetFiltersBtn" class="btn-reset" type="button">Reset Filters</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- KPI Cards Row (visible across tabs for persistent context) -->
+      <section class="kpi-row" aria-label="Key performance indicators">
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-icon">&#128101;</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Total Students</span>
+            <strong class="kpi-value" id="kpiTotal">—</strong>
+            <span class="kpi-sub" id="kpiTotalSub">Filtered cohort</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-icon">&#127891;</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Passed (G3 &ge; 10)</span>
+            <strong class="kpi-value" id="kpiPass">—</strong>
+            <span class="kpi-sub" id="kpiPassPct">—</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-indigo">
+          <div class="kpi-icon">&#9888;</div>
+          <div class="kpi-body">
+            <span class="kpi-label">At-Risk / Failed (&lt;10)</span>
+            <strong class="kpi-value" id="kpiFail">—</strong>
+            <span class="kpi-sub" id="kpiFailPct">—</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-royal">
+          <div class="kpi-icon">&#128200;</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Avg. Final Grade (G3)</span>
+            <strong class="kpi-value" id="kpiAvgG3">—</strong>
+            <span class="kpi-sub" id="kpiMedG3">Scale: 0–20</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-cyan">
+          <div class="kpi-icon">&#128197;</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Low Absence (&le;5d)</span>
+            <strong class="kpi-value" id="kpiLowAbs">—</strong>
+            <span class="kpi-sub" id="kpiAvgAbs">Avg. absences: —</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: OVERVIEW (Exact 3x2 Portfolio Grid) -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="grid-3x2">
+          <!-- Card 1 -->
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#128202;</span>
+              <h2>Student Performance Distribution</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartPerfDist"></canvas>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#127919;</span>
+              <h2>Pass vs. Fail &amp; Zero-G3</h2>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-canvas-wrap">
+                <canvas id="chartPassDonut"></canvas>
+                <div class="donut-center">
+                  <strong id="centerPassTotal">395</strong>
+                  <span>Students</span>
+                </div>
+              </div>
+              <div id="legendPassDonut" class="custom-legend"></div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#128200;</span>
+              <h2>Performance vs. Absences</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartPerfAbs"></canvas>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#9881;</span>
+              <h2>Key Factors Affecting Final Grade (Correlation)</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartCorr"></canvas>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#129504;</span>
+              <h2>Student Lifestyle &amp; Study Profile</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartRadar"></canvas>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#10084;</span>
+              <h2>Academic Risk Status</h2>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-canvas-wrap">
+                <canvas id="chartRiskDonut"></canvas>
+                <div class="donut-center">
+                  <strong id="centerRiskTotal">395</strong>
+                  <span>Students</span>
+                </div>
+              </div>
+              <div id="legendRiskDonut" class="custom-legend"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: STUDENTS EXPLORER -->
+      <section id="tab-students" class="tab-panel">
+        <article class="card full-card">
+          <div class="card-header space-between">
+            <div class="header-group">
+              <span class="card-title-icon">&#128101;</span>
+              <h2>Student Cohort Explorer</h2>
+            </div>
+            <div class="table-controls">
+              <select id="studentRiskFilter" aria-label="Filter by risk tier">
+                <option value="All">All Risk Tiers</option>
+                <option value="High Risk">High Risk (G3 &lt; 10)</option>
+                <option value="Moderate Risk">Moderate Risk (10–13)</option>
+                <option value="Low Risk">Low Risk (14–20)</option>
+              </select>
+              <input id="studentSearch" type="search" placeholder="Search job, school, G3..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>School</th>
+                  <th>Sex</th>
+                  <th>Age</th>
+                  <th>Study Time</th>
+                  <th>Failures</th>
+                  <th>Higher Ed</th>
+                  <th>Absences</th>
+                  <th>G1</th>
+                  <th>G2</th>
+                  <th>G3</th>
+                  <th>Risk Tier</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="tableCountInfo">Showing 0 records</span>
+            <div class="pagination">
+              <button id="prevPageBtn" type="button">&laquo; Prev</button>
+              <span id="pageIndicator">Page 1</span>
+              <button id="nextPageBtn" type="button">Next &raquo;</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: PERFORMANCE DEEP DIVE -->
+      <section id="tab-performance" class="tab-panel">
+        <div class="grid-2col">
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#128218;</span>
+              <h2>Mean Final Grade (G3) by Weekly Study Time</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartStudyTime"></canvas>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#127968;</span>
+              <h2>Mean Final Grade (G3) by Mother's Education</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartParentEdu"></canvas>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#128200;</span>
+              <h2>Grade Progression Across Terms (G1 &rarr; G2 &rarr; G3)</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartProgression"></canvas>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#9878;</span>
+              <h2>Past Failures Impact on Pass Rate (%)</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartFailuresPass"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: ATTENDANCE & ZERO-G3 AUDIT -->
+      <section id="tab-attendance" class="tab-panel">
+        <div class="grid-2col">
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#128197;</span>
+              <h2>Student Count &amp; Pass Rate by Absence Band</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartAbsenceBands"></canvas>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#128269;</span>
+              <h2>Data Quality Spotlight: G3 = 0 Anomaly Audit</h2>
+            </div>
+            <div class="insight-box" id="zeroG3Insight"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 5: AT-RISK & MACHINE LEARNING -->
+      <section id="tab-ml" class="tab-panel">
+        <div class="grid-2col">
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#129302;</span>
+              <h2>ML Benchmark: Early-Warning vs. Mid-Year (ROC-AUC)</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartMLComparison"></canvas>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-title-icon">&#128201;</span>
+              <h2>Regression Error Comparison (Test RMSE, 0–20)</h2>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartMLRegression"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <article class="card full-card mt-16">
+          <div class="card-header">
+            <span class="card-title-icon">&#127919;</span>
+            <h2>Interactive Early-Warning At-Risk Simulator (No G1/G2 Required)</h2>
+          </div>
+          <p class="muted-note">
+            Adjust a student's intake &amp; behavioral profile below to estimate at-risk probability (<code>G3 &lt; 10</code>) using patterns learned from the Mathematics cohort.
+          </p>
+          <div class="simulator-grid">
+            <div class="sim-controls">
+              <div class="sim-field">
+                <label for="simFailures">Past Failures: <strong id="valFailures">0</strong></label>
+                <input id="simFailures" type="range" min="0" max="3" step="1" value="0" />
+              </div>
+              <div class="sim-field">
+                <label for="simGoout">Going Out (1=Low .. 5=High): <strong id="valGoout">3</strong></label>
+                <input id="simGoout" type="range" min="1" max="5" step="1" value="3" />
+              </div>
+              <div class="sim-field">
+                <label for="simAbsences">Absences (days): <strong id="valAbsences">4</strong></label>
+                <input id="simAbsences" type="range" min="0" max="40" step="1" value="4" />
+              </div>
+              <div class="sim-field">
+                <label for="simStudytime">Weekly Study Time (1=&lt;2h .. 4=&gt;10h): <strong id="valStudytime">2</strong></label>
+                <input id="simStudytime" type="range" min="1" max="4" step="1" value="2" />
+              </div>
+              <div class="sim-field">
+                <label for="simHigher">Wants Higher Education</label>
+                <select id="simHigher">
+                  <option value="yes" selected>Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+              <div class="sim-field">
+                <label for="simSchoolsup">Extra School Support (`schoolsup`)</label>
+                <select id="simSchoolsup">
+                  <option value="no" selected>No</option>
+                  <option value="yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sim-result" id="simResultBox">
+              <span class="sim-badge" id="simBadge">On-Track</span>
+              <div class="sim-prob" id="simProb">28%</div>
+              <p class="sim-desc" id="simDesc">Estimated probability of scoring below 10/20 in Mathematics.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 6: REPORTS & HYPOTHESIS TESTS -->
+      <section id="tab-reports" class="tab-panel">
+        <article class="card full-card">
+          <div class="card-header space-between">
+            <div class="header-group">
+              <span class="card-title-icon">&#128196;</span>
+              <h2>Statistical Hypothesis Tests (Mathematics Cohort, n=395)</h2>
+            </div>
+            <button id="downloadCsvBtn" class="btn-primary" type="button">Export Filtered Cohort CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hypothesis</th>
+                  <th>Group A</th>
+                  <th>Mean A</th>
+                  <th>Group B</th>
+                  <th>Mean B</th>
+                  <th>Diff (A - B)</th>
+                  <th>Mann-Whitney p</th>
+                  <th>Significant?</th>
+                </tr>
+              </thead>
+              <tbody id="hypothesisTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

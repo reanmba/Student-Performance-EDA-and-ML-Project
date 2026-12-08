@@ -112,8 +112,19 @@ All preprocessing (`SimpleImputer`, `StandardScaler`, `OneHotEncoder`) is encaps
 
 ---
 
-## 6. How to Reproduce
+## 6. Interactive Dashboard & How to Reproduce
 
+### Launch the Interactive Dashboard
+You can explore the cohort KPIs, charts, `G3 = 0` audit, ML benchmarks, and live Early-Warning Risk Simulator in two ways:
+- **With Python / Flask (serves live `scikit-learn` predictions):**
+  ```bash
+  python build_dashboard_data.py
+  python app.py
+  # Open http://127.0.0.1:5050
+  ```
+- **Static / GitHub Pages:** Open `dashboard/index.html` directly in any browser (offline-ready).
+
+### Reproduce Notebooks
 ```bash
 pip install -r requirements.txt
 jupyter notebook
